@@ -1,0 +1,15 @@
+# Build pipeline — never published
+build/
+
+# Source data — never published
+*.xlsx
+*.csv
+PROJECT-HISTORY.md
+
+# Python artifacts
+__pycache__/
+*.pyc
+
+# OS noise
+.DS_Store
+Thumbs.db
