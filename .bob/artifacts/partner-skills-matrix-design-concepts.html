@@ -1,0 +1,950 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Partner Skills Matrix — Design Concepts</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #f7f8fa;
+    padding: 32px 24px 48px;
+  }
+  .wrapper { max-width: 760px; margin: 0 auto; }
+
+  .page-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f2328;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .page-sub {
+    font-size: 13px;
+    color: #57606a;
+    margin-bottom: 8px;
+  }
+  .page-context {
+    font-size: 13px;
+    color: #57606a;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-left: 3px solid #3b82d4;
+    padding: 10px 14px;
+    margin-bottom: 32px;
+    line-height: 1.55;
+  }
+
+  h2 {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #57606a;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  /* ── Concept cards ── */
+  .concept {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .concept-header {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .concept-num {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .concept-meta { flex: 1; min-width: 0; }
+  .concept-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2328;
+    margin-bottom: 3px;
+  }
+  .concept-tagline {
+    font-size: 12px;
+    color: #57606a;
+  }
+
+  .concept-preview {
+    padding: 20px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .concept-body {
+    padding: 16px 20px;
+  }
+  .concept-body p {
+    font-size: 13px;
+    color: #57606a;
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+  .concept-body p:last-child { margin-bottom: 0; }
+
+  .delta-list {
+    list-style: none;
+    margin-top: 10px;
+  }
+  .delta-list li {
+    font-size: 12px;
+    color: #1f2328;
+    padding: 4px 0 4px 18px;
+    position: relative;
+    border-bottom: 1px solid #f0f1f3;
+  }
+  .delta-list li:last-child { border-bottom: none; }
+  .delta-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: #57606a;
+    font-size: 11px;
+  }
+
+  /* ══════════════════════════════════════════
+     CONCEPT 1: Fixed Light (Gray-50 Warm)
+     ══════════════════════════════════════════ */
+  .c1-preview {
+    background: #f2f2f0;
+    border-radius: 0;
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .c1-topbar {
+    height: 36px;
+    background: #1c1c1c;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .c1-topbar-brand { font-size: 10px; font-weight: 600; color: #fff; letter-spacing: 0.03em; white-space: nowrap; }
+  .c1-topbar-div { width: 1px; height: 12px; background: #3c3c3c; }
+  .c1-topbar-sub { font-size: 10px; color: #8c8c8c; white-space: nowrap; }
+  .c1-topbar-year { margin-left: auto; font-size: 9px; color: #666; letter-spacing: 0.06em; text-transform: uppercase; }
+  .c1-subbar {
+    height: 32px;
+    background: #e8e8e5;
+    border-bottom: 1px solid #d0d0cc;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .c1-search {
+    height: 22px;
+    width: 140px;
+    background: #f2f2f0;
+    border: 1px solid #c8c8c4;
+    border-bottom-color: #9a9a96;
+    font-size: 9px;
+    color: #666;
+    padding: 0 8px;
+  }
+  .c1-chips { display: flex; gap: 10px; }
+  .c1-chip { display: flex; align-items: center; gap: 5px; font-size: 9px; color: #555; }
+  .c1-dot { width: 7px; height: 7px; }
+  .c1-map {
+    flex: 1;
+    display: flex;
+    position: relative;
+    padding: 10px 8px;
+    gap: 0;
+  }
+  .c1-lane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 4px;
+    border-right: 1px solid #d8d8d4;
+    position: relative;
+  }
+  .c1-lane:last-child { border-right: none; }
+  .c1-lane-label {
+    font-size: 7.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #888;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .c1-nodes { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+  .c1-node {
+    padding: 3px 7px;
+    background: #fff;
+    border: 1px solid #d0d0cc;
+    border-top: 2px solid currentColor;
+    font-size: 8px;
+    color: #333;
+    white-space: nowrap;
+  }
+  .c1-sidebar {
+    width: 90px;
+    background: #e8e8e5;
+    border-left: 1px solid #d0d0cc;
+    padding: 10px 8px;
+    flex-shrink: 0;
+  }
+  .c1-sb-tag { font-size: 7px; text-transform: uppercase; letter-spacing: 0.08em; color: #888; margin-bottom: 4px; }
+  .c1-sb-name { font-size: 10px; font-weight: 600; color: #1c1c1c; margin-bottom: 6px; }
+  .c1-sb-rule { height: 1px; background: #d0d0cc; margin-bottom: 6px; }
+  .c1-partner { padding: 3px 5px; background: #fff; border: 1px solid #d0d0cc; border-left: 2px solid #0043ce; font-size: 7.5px; color: #333; margin-bottom: 3px; }
+
+  /* ══════════════════════════════════════════
+     CONCEPT 2: Columns + Pill nodes + Warm dark
+     ══════════════════════════════════════════ */
+  .c2-preview {
+    background: #18181b;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .c2-topbar {
+    height: 36px;
+    background: #0f0f12;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .c2-topbar-brand { font-size: 10px; font-weight: 600; color: #e8e8ff; letter-spacing: 0.03em; }
+  .c2-topbar-div { width: 1px; height: 12px; background: #333; }
+  .c2-topbar-sub { font-size: 10px; color: #666; }
+  .c2-topbar-year { margin-left: auto; font-size: 9px; color: #444; letter-spacing: 0.06em; text-transform: uppercase; }
+  .c2-subbar {
+    height: 32px;
+    background: #1e1e22;
+    border-bottom: 1px solid #2a2a30;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .c2-search {
+    height: 22px; width: 120px;
+    background: #252528;
+    border: 1px solid #333;
+    border-bottom-color: #555;
+    font-size: 9px; color: #888;
+    padding: 0 8px;
+  }
+  .c2-chips { display: flex; gap: 8px; }
+  .c2-chip { display: flex; align-items: center; gap: 5px; font-size: 9px; color: #666; }
+  .c2-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .c2-map {
+    flex: 1;
+    display: flex;
+    padding: 8px 8px 8px 56px;
+    gap: 0;
+    position: relative;
+  }
+  .c2-label-col {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    bottom: 8px;
+    width: 44px;
+    display: flex;
+    flex-direction: column;
+  }
+  .c2-label-cell {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 6px;
+    border-right: 2px solid currentColor;
+  }
+  .c2-label-text {
+    font-size: 7px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #555;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+  .c2-lane {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2px 3px;
+    border-right: 1px solid #252528;
+    gap: 4px;
+  }
+  .c2-lane:last-child { border-right: none; }
+  .c2-node {
+    padding: 3px 8px;
+    background: #252528;
+    border: 1px solid #333;
+    border-radius: 999px;
+    font-size: 7.5px;
+    color: #c8c8d8;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-left: 2px solid currentColor;
+  }
+  .c2-sidebar {
+    width: 85px;
+    background: #1e1e22;
+    border-left: 1px solid #2a2a30;
+    padding: 8px;
+    flex-shrink: 0;
+  }
+  .c2-sb-tag { font-size: 7px; text-transform: uppercase; letter-spacing: 0.08em; color: #555; margin-bottom: 4px; }
+  .c2-sb-name { font-size: 10px; font-weight: 500; color: #e0e0f0; margin-bottom: 5px; }
+  .c2-sb-rule { height: 1px; background: #2a2a30; margin-bottom: 6px; }
+  .c2-partner {
+    padding: 3px 6px;
+    background: transparent;
+    border: 1px solid #2e2e35;
+    border-radius: 4px;
+    font-size: 7.5px; color: #888;
+    margin-bottom: 3px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .c2-partner::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+  /* ══════════════════════════════════════════
+     CONCEPT 3: Grid / Matrix view — fixed warm grey, hexagonal accents
+     ══════════════════════════════════════════ */
+  .c3-preview {
+    background: #fafaf8;
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .c3-topbar {
+    height: 36px;
+    background: #1c1c1c;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .c3-topbar-brand { font-size: 10px; font-weight: 600; color: #fff; }
+  .c3-topbar-div { width: 1px; height: 12px; background: #3c3c3c; }
+  .c3-topbar-sub { font-size: 10px; color: #8c8c8c; }
+  .c3-topbar-year { margin-left: auto; font-size: 9px; color: #666; letter-spacing: 0.06em; text-transform: uppercase; }
+  .c3-subbar {
+    height: 32px;
+    background: #fff;
+    border-bottom: 2px solid #1c1c1c;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .c3-search {
+    height: 22px; width: 120px;
+    background: #f4f4f2;
+    border: 1px solid #ddd;
+    border-bottom-color: #666;
+    font-size: 9px; color: #666;
+    padding: 0 8px;
+  }
+  .c3-chips { display: flex; gap: 8px; }
+  .c3-chip { display: flex; align-items: center; gap: 5px; font-size: 9px; color: #555; }
+  .c3-dot-hex {
+    width: 10px; height: 10px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+  .c3-main {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+  }
+  .c3-map {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .c3-row {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 3px;
+  }
+  .c3-row:last-child { border-bottom: none; }
+  .c3-row-label {
+    font-size: 7.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #aaa;
+    width: 52px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 6px;
+    border-right: 2px solid currentColor;
+  }
+  .c3-nodes { display: flex; flex-wrap: wrap; gap: 4px; padding-left: 6px; }
+  .c3-node {
+    padding: 2px 7px 2px 5px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 7.5px;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .c3-node-hex {
+    width: 7px; height: 7px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    flex-shrink: 0;
+  }
+  .c3-sidebar {
+    width: 90px;
+    background: #fff;
+    border-left: 2px solid #1c1c1c;
+    padding: 8px;
+    flex-shrink: 0;
+  }
+  .c3-sb-tag { font-size: 7px; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; margin-bottom: 4px; }
+  .c3-sb-name { font-size: 10px; font-weight: 600; color: #1c1c1c; margin-bottom: 6px; border-bottom: 1px solid #eee; padding-bottom: 5px; }
+  .c3-partner-block { margin-bottom: 5px; }
+  .c3-partner-name { font-size: 8px; font-weight: 600; color: #333; }
+  .c3-partner-badges { display: flex; gap: 2px; flex-wrap: wrap; margin-top: 2px; }
+  .c3-badge {
+    padding: 1px 4px;
+    border-radius: 999px;
+    font-size: 6.5px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* ══════════════════════════════════════════
+     Comparison section
+     ══════════════════════════════════════════ */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .compare-table th {
+    text-align: left;
+    padding: 7px 10px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    font-weight: 600;
+    color: #1f2328;
+    font-size: 11px;
+  }
+  .compare-table td {
+    padding: 7px 10px;
+    border: 1px solid #e5e7eb;
+    color: #57606a;
+    vertical-align: top;
+  }
+  .compare-table tr:nth-child(even) td { background: #fafafa; }
+  .dot-inline { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+  .label-opt { font-size: 10px; font-weight: 600; padding: 1px 7px; border-radius: 2px; color: #fff; margin-right: 4px; }
+  .opt-1 { background: #0043ce; }
+  .opt-2 { background: #1a1a2e; }
+  .opt-3 { background: #3b7a3b; }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 12px;
+    color: #57606a;
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <p class="page-title">Partner Skills Matrix — Design Concepts</p>
+  <p class="page-sub">Three directions, each distinct from the Synergies Map</p>
+  <div class="page-context">
+    The current Partner Skills Matrix shares essentially the same visual language as the Synergies Map (dark/light toggle, identical shell, identical rectangular tag nodes, same zebra lanes, same sidebar layout). The goal here is to differentiate it while keeping the Carbon/IBM design system roots. Each concept below changes a different combination of: <strong>background tone</strong>, <strong>node shape</strong>, <strong>lane orientation / structure</strong>, and <strong>sidebar panel treatment</strong>.
+  </div>
+
+  <h2>Concept A — Fixed Warm Grey · Top-Border Nodes · Vertical Columns</h2>
+  <div class="concept">
+    <div class="concept-header">
+      <div class="concept-num" style="background:#0043ce;color:#fff">A</div>
+      <div class="concept-meta">
+        <div class="concept-name">Warm Stone — Single Fixed Theme</div>
+        <div class="concept-tagline">No dark/light toggle · Comfortable neutral grey · Columns instead of rows · Colour lives on the top border of nodes</div>
+      </div>
+    </div>
+
+    
+    <div class="concept-preview">
+      <div class="c1-preview">
+        <div class="c1-topbar">
+          <span class="c1-topbar-brand">Arrow ECS UK</span>
+          <span class="c1-topbar-div"></span>
+          <span class="c1-topbar-sub">IBM Partner Skills Matrix</span>
+          <span class="c1-topbar-year">2026</span>
+        </div>
+        <div class="c1-subbar">
+          <div class="c1-search">Search products or partners…</div>
+          <div class="c1-chips">
+            <span class="c1-chip"><span class="c1-dot" style="background:#0043ce"></span>Automation</span>
+            <span class="c1-chip"><span class="c1-dot" style="background:#8a3ffc"></span>Observability</span>
+            <span class="c1-chip"><span class="c1-dot" style="background:#da1e28"></span>Security</span>
+            <span class="c1-chip"><span class="c1-dot" style="background:#198038"></span>Data &amp; AI</span>
+            <span class="c1-chip"><span class="c1-dot" style="background:#007d79"></span>Infra</span>
+            <span class="c1-chip"><span class="c1-dot" style="background:#d12771"></span>Storage</span>
+          </div>
+        </div>
+        <div style="display:flex;flex:1;overflow:hidden">
+          <div class="c1-map" style="flex:1">
+            <div class="c1-lane">
+              <div class="c1-lane-label" style="color:#0043ce">Automation</div>
+              <div class="c1-nodes">
+                <div class="c1-node" style="color:#0043ce;border-top-color:#0043ce">API Connect</div>
+                <div class="c1-node" style="color:#0043ce;border-top-color:#0043ce">MQ</div>
+                <div class="c1-node" style="color:#0043ce;border-top-color:#0043ce">Terraform</div>
+                <div class="c1-node" style="color:#0043ce;border-top-color:#0043ce">App Connect</div>
+                <div class="c1-node" style="color:#0043ce;border-top-color:#0043ce">Maximo</div>
+                <div class="c1-node" style="color:#0043ce;border-top-color:#0043ce">webMethods</div>
+              </div>
+            </div>
+            <div class="c1-lane">
+              <div class="c1-lane-label" style="color:#8a3ffc">Observability</div>
+              <div class="c1-nodes">
+                <div class="c1-node" style="color:#8a3ffc;border-top-color:#8a3ffc">Instana</div>
+                <div class="c1-node" style="color:#8a3ffc;border-top-color:#8a3ffc">Turbonomic</div>
+                <div class="c1-node" style="color:#8a3ffc;border-top-color:#8a3ffc">Apptio</div>
+                <div class="c1-node" style="color:#8a3ffc;border-top-color:#8a3ffc">SevOne</div>
+              </div>
+            </div>
+            <div class="c1-lane">
+              <div class="c1-lane-label" style="color:#da1e28">Security</div>
+              <div class="c1-nodes">
+                <div class="c1-node" style="color:#da1e28;border-top-color:#da1e28">Guardium</div>
+                <div class="c1-node" style="color:#da1e28;border-top-color:#da1e28">Verify</div>
+                <div class="c1-node" style="color:#da1e28;border-top-color:#da1e28">Vault</div>
+              </div>
+            </div>
+            <div class="c1-lane">
+              <div class="c1-lane-label" style="color:#198038">Data &amp; AI</div>
+              <div class="c1-nodes">
+                <div class="c1-node" style="color:#198038;border-top-color:#198038">watsonx.ai</div>
+                <div class="c1-node" style="color:#198038;border-top-color:#198038">watsonx.data</div>
+                <div class="c1-node" style="color:#198038;border-top-color:#198038">Orchestrate</div>
+                <div class="c1-node" style="color:#198038;border-top-color:#198038">Db2</div>
+                <div class="c1-node" style="color:#198038;border-top-color:#198038">Cognos</div>
+              </div>
+            </div>
+            <div class="c1-lane">
+              <div class="c1-lane-label" style="color:#007d79">Infrastructure</div>
+              <div class="c1-nodes">
+                <div class="c1-node" style="color:#007d79;border-top-color:#007d79">Power</div>
+                <div class="c1-node" style="color:#007d79;border-top-color:#007d79">LinuxONE</div>
+                <div class="c1-node" style="color:#007d79;border-top-color:#007d79">AIX</div>
+                <div class="c1-node" style="color:#007d79;border-top-color:#007d79">IBM i</div>
+              </div>
+            </div>
+            <div class="c1-lane">
+              <div class="c1-lane-label" style="color:#d12771">Storage</div>
+              <div class="c1-nodes">
+                <div class="c1-node" style="color:#d12771;border-top-color:#d12771">FlashSystem</div>
+                <div class="c1-node" style="color:#d12771;border-top-color:#d12771">Scale</div>
+                <div class="c1-node" style="color:#d12771;border-top-color:#d12771">Fusion</div>
+              </div>
+            </div>
+          </div>
+          <div class="c1-sidebar">
+            <div class="c1-sb-tag">Product</div>
+            <div class="c1-sb-name">watsonx.ai</div>
+            <div class="c1-sb-rule"></div>
+            <div class="c1-partner">Accenture</div>
+            <div class="c1-partner">Capgemini</div>
+            <div class="c1-partner">Deloitte</div>
+            <div class="c1-partner">PwC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-body">
+      <p>Removes the dark/light toggle entirely in favour of a fixed <strong>warm stone grey</strong> background (#f2f2f0 — slightly warmer than pure neutral, clearly different from the Synergies Map's white/dark). The shell remains charcoal so it still reads as IBM, but the content area is immediately identifiable as a different product.</p>
+      <p>Layout rotates 90°: the six product groups become <strong>vertical columns</strong> rather than horizontal rows. This alone makes the two tools look structurally different at a glance. Node shape gains a <strong>colour-coded top border</strong> (instead of left border) so each group is visually coded from above.</p>
+      <ul class="delta-list">
+        <li>Fixed warm-grey background — no toggle, completely standardised</li>
+        <li>Six vertical column lanes instead of six horizontal row lanes</li>
+        <li>Node top-border accent instead of left-border (subtle shape shift)</li>
+        <li>Sidebar keeps familiar layout but sits on the warmer grey surface</li>
+        <li>Legend chips in the sub-bar stay the same (familiarity for users who use both tools)</li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <h2>Concept B — Fixed Cool Dark · Pill Nodes · Rotated Column Labels</h2>
+  <div class="concept">
+    <div class="concept-header">
+      <div class="concept-num" style="background:#1a1a2e;color:#8888cc">B</div>
+      <div class="concept-meta">
+        <div class="concept-name">Deep Slate — Fixed Dark (not IBM black)</div>
+        <div class="concept-tagline">Fixed cool-dark tone (#18181b) · Pill-shaped nodes · Group labels on the left axis · Rounded partner chips</div>
+      </div>
+    </div>
+
+    <div class="concept-preview">
+      <div class="c2-preview">
+        <div class="c2-topbar">
+          <span class="c2-topbar-brand">Arrow ECS UK</span>
+          <span class="c2-topbar-div"></span>
+          <span class="c2-topbar-sub">IBM Partner Skills Matrix</span>
+          <span class="c2-topbar-year">2026</span>
+        </div>
+        <div class="c2-subbar">
+          <div class="c2-search">Search…</div>
+          <div class="c2-chips">
+            <span class="c2-chip"><span class="c2-dot" style="background:#4589ff"></span>Automation</span>
+            <span class="c2-chip"><span class="c2-dot" style="background:#be95ff"></span>Observability</span>
+            <span class="c2-chip"><span class="c2-dot" style="background:#fa4d56"></span>Security</span>
+            <span class="c2-chip"><span class="c2-dot" style="background:#6fdc8c"></span>Data &amp; AI</span>
+            <span class="c2-chip"><span class="c2-dot" style="background:#3ddbd9"></span>Infra</span>
+            <span class="c2-chip"><span class="c2-dot" style="background:#ff7eb6"></span>Storage</span>
+          </div>
+        </div>
+        <div style="display:flex;flex:1;overflow:hidden">
+          <div class="c2-map" style="flex:1">
+            <div class="c2-label-col">
+              <div class="c2-label-cell" style="color:#4589ff">
+                <span class="c2-label-text">Automation</span>
+              </div>
+              <div class="c2-label-cell" style="color:#be95ff">
+                <span class="c2-label-text">Observability</span>
+              </div>
+              <div class="c2-label-cell" style="color:#fa4d56">
+                <span class="c2-label-text">Security</span>
+              </div>
+              <div class="c2-label-cell" style="color:#6fdc8c">
+                <span class="c2-label-text">Data &amp; AI</span>
+              </div>
+              <div class="c2-label-cell" style="color:#3ddbd9">
+                <span class="c2-label-text">Infra</span>
+              </div>
+              <div class="c2-label-cell" style="color:#ff7eb6">
+                <span class="c2-label-text">Storage</span>
+              </div>
+            </div>
+            
+            <div style="display:flex;flex-direction:column;flex:1;gap:2px;padding:2px 0">
+              <div style="flex:1;display:flex;align-items:center;gap:4px">
+                <div class="c2-node" style="color:#4589ff">API Connect</div>
+                <div class="c2-node" style="color:#4589ff">MQ</div>
+                <div class="c2-node" style="color:#4589ff">Terraform</div>
+                <div class="c2-node" style="color:#4589ff">App Connect</div>
+                <div class="c2-node" style="color:#4589ff">webMethods</div>
+                <div class="c2-node" style="color:#4589ff">Maximo</div>
+              </div>
+              <div style="flex:1;display:flex;align-items:center;gap:4px">
+                <div class="c2-node" style="color:#be95ff">Instana</div>
+                <div class="c2-node" style="color:#be95ff">Turbonomic</div>
+                <div class="c2-node" style="color:#be95ff">Apptio</div>
+                <div class="c2-node" style="color:#be95ff">SevOne</div>
+                <div class="c2-node" style="color:#be95ff">Kubecost</div>
+              </div>
+              <div style="flex:1;display:flex;align-items:center;gap:4px">
+                <div class="c2-node" style="color:#fa4d56">Guardium</div>
+                <div class="c2-node" style="color:#fa4d56">Verify</div>
+                <div class="c2-node" style="color:#fa4d56">Vault</div>
+                <div class="c2-node" style="color:#fa4d56">NS1 Connect</div>
+              </div>
+              <div style="flex:1;display:flex;align-items:center;gap:4px">
+                <div class="c2-node" style="color:#6fdc8c">watsonx.ai</div>
+                <div class="c2-node" style="color:#6fdc8c">watsonx.data</div>
+                <div class="c2-node" style="color:#6fdc8c">Orchestrate</div>
+                <div class="c2-node" style="color:#6fdc8c">Db2</div>
+                <div class="c2-node" style="color:#6fdc8c">Cognos</div>
+              </div>
+              <div style="flex:1;display:flex;align-items:center;gap:4px">
+                <div class="c2-node" style="color:#3ddbd9">Power</div>
+                <div class="c2-node" style="color:#3ddbd9">LinuxONE</div>
+                <div class="c2-node" style="color:#3ddbd9">AIX</div>
+                <div class="c2-node" style="color:#3ddbd9">IBM i</div>
+                <div class="c2-node" style="color:#3ddbd9">PowerVS</div>
+              </div>
+              <div style="flex:1;display:flex;align-items:center;gap:4px">
+                <div class="c2-node" style="color:#ff7eb6">FlashSystem</div>
+                <div class="c2-node" style="color:#ff7eb6">Scale</div>
+                <div class="c2-node" style="color:#ff7eb6">Fusion</div>
+                <div class="c2-node" style="color:#ff7eb6">Ceph</div>
+              </div>
+            </div>
+          </div>
+          <div class="c2-sidebar">
+            <div class="c2-sb-tag">Product</div>
+            <div class="c2-sb-name">watsonx.ai</div>
+            <div class="c2-sb-rule"></div>
+            <div class="c2-partner" style="color:#6fdc8c">Accenture</div>
+            <div class="c2-partner" style="color:#6fdc8c">Capgemini</div>
+            <div class="c2-partner" style="color:#6fdc8c">Deloitte</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-body">
+      <p>Uses a <strong>fixed deep-slate dark</strong> (#18181b, Zinc-900 — a cool near-black that is visually distinct from IBM's pure #161616 used in the Synergies Map). No toggle. The shell is even darker (#0f0f12) for contrast.</p>
+      <p>The biggest shape change: product nodes become <strong>full pills</strong> (border-radius: 999px) with a coloured left border. The group label for each row is displayed on a left axis column using <strong>rotated vertical text</strong> + a coloured left border tick, removing the need for a separate label row and giving the map a distinctive "matrix register" feel. Partner chips in the sidebar become rounded cards instead of hard rectangles.</p>
+      <ul class="delta-list">
+        <li>Fixed cool-slate dark — clearly not the IBM pure-black of the Synergies Map</li>
+        <li>Pill-shaped nodes (border-radius: 999px) — the most visible shape change</li>
+        <li>Left-axis rotated group labels with colour accent bar</li>
+        <li>Rounded partner chips (4px radius) in sidebar</li>
+        <li>Layout orientation stays as rows — same spatial logic, different appearance</li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <h2>Concept C — Off-White · Hexagon Accents · Thick Left Axis + Richer Sidebar</h2>
+  <div class="concept">
+    <div class="concept-header">
+      <div class="concept-num" style="background:#1c6e1c;color:#fff">C</div>
+      <div class="concept-meta">
+        <div class="concept-name">Clean Cream — Fixed Light with Hexagonal Visual Language</div>
+        <div class="concept-tagline">Off-white (#fafaf8) · Hex accent dots on nodes · Thick axis border · Sidebar shows partner skill badges</div>
+      </div>
+    </div>
+
+    <div class="concept-preview">
+      <div class="c3-preview">
+        <div class="c3-topbar">
+          <span class="c3-topbar-brand">Arrow ECS UK</span>
+          <span class="c3-topbar-div"></span>
+          <span class="c3-topbar-sub">IBM Partner Skills Matrix</span>
+          <span class="c3-topbar-year">2026</span>
+        </div>
+        <div class="c3-subbar">
+          <div class="c3-search">Search…</div>
+          <div class="c3-chips">
+            <span class="c3-chip"><span class="c3-dot-hex" style="background:#0043ce"></span>Automation</span>
+            <span class="c3-chip"><span class="c3-dot-hex" style="background:#8a3ffc"></span>Observability</span>
+            <span class="c3-chip"><span class="c3-dot-hex" style="background:#da1e28"></span>Security</span>
+            <span class="c3-chip"><span class="c3-dot-hex" style="background:#198038"></span>Data &amp; AI</span>
+            <span class="c3-chip"><span class="c3-dot-hex" style="background:#007d79"></span>Infra</span>
+            <span class="c3-chip"><span class="c3-dot-hex" style="background:#d12771"></span>Storage</span>
+          </div>
+        </div>
+        <div class="c3-main">
+          <div class="c3-map">
+            <div class="c3-row">
+              <div class="c3-row-label" style="color:#0043ce;border-color:#0043ce">Auto</div>
+              <div class="c3-nodes">
+                <div class="c3-node"><span class="c3-node-hex" style="background:#0043ce"></span>API Connect</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#0043ce"></span>MQ</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#0043ce"></span>Terraform</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#0043ce"></span>App Connect</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#0043ce"></span>webMethods</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#0043ce"></span>Maximo</div>
+              </div>
+            </div>
+            <div class="c3-row">
+              <div class="c3-row-label" style="color:#8a3ffc;border-color:#8a3ffc">Obs</div>
+              <div class="c3-nodes">
+                <div class="c3-node"><span class="c3-node-hex" style="background:#8a3ffc"></span>Instana</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#8a3ffc"></span>Turbonomic</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#8a3ffc"></span>Apptio</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#8a3ffc"></span>SevOne</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#8a3ffc"></span>Kubecost</div>
+              </div>
+            </div>
+            <div class="c3-row">
+              <div class="c3-row-label" style="color:#da1e28;border-color:#da1e28">Sec</div>
+              <div class="c3-nodes">
+                <div class="c3-node"><span class="c3-node-hex" style="background:#da1e28"></span>Guardium</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#da1e28"></span>Verify</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#da1e28"></span>Vault</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#da1e28"></span>NS1</div>
+              </div>
+            </div>
+            <div class="c3-row">
+              <div class="c3-row-label" style="color:#198038;border-color:#198038">Data</div>
+              <div class="c3-nodes">
+                <div class="c3-node"><span class="c3-node-hex" style="background:#198038"></span>watsonx.ai</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#198038"></span>watsonx.data</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#198038"></span>Orchestrate</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#198038"></span>Db2</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#198038"></span>Cognos</div>
+              </div>
+            </div>
+            <div class="c3-row">
+              <div class="c3-row-label" style="color:#007d79;border-color:#007d79">Infra</div>
+              <div class="c3-nodes">
+                <div class="c3-node"><span class="c3-node-hex" style="background:#007d79"></span>Power</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#007d79"></span>LinuxONE</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#007d79"></span>AIX</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#007d79"></span>IBM i</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#007d79"></span>PowerVS</div>
+              </div>
+            </div>
+            <div class="c3-row">
+              <div class="c3-row-label" style="color:#d12771;border-color:#d12771">Store</div>
+              <div class="c3-nodes">
+                <div class="c3-node"><span class="c3-node-hex" style="background:#d12771"></span>FlashSystem</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#d12771"></span>Scale</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#d12771"></span>Fusion</div>
+                <div class="c3-node"><span class="c3-node-hex" style="background:#d12771"></span>Ceph</div>
+              </div>
+            </div>
+          </div>
+          <div class="c3-sidebar">
+            <div class="c3-sb-tag">Product</div>
+            <div class="c3-sb-name">watsonx.ai</div>
+            <div class="c3-partner-block">
+              <div class="c3-partner-name">Accenture</div>
+              <div class="c3-partner-badges">
+                <span class="c3-badge" style="background:#198038">Platinum</span>
+              </div>
+            </div>
+            <div class="c3-partner-block">
+              <div class="c3-partner-name">Capgemini</div>
+              <div class="c3-partner-badges">
+                <span class="c3-badge" style="background:#0043ce">Gold</span>
+              </div>
+            </div>
+            <div class="c3-partner-block">
+              <div class="c3-partner-name">Deloitte</div>
+              <div class="c3-partner-badges">
+                <span class="c3-badge" style="background:#0043ce">Gold</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="concept-body">
+      <p>Uses a <strong>fixed off-white cream</strong> background (#fafaf8 — the warmth of parchment, clearly different from the Synergies Map's pure white). The shell stays charcoal. A heavy 2px black border separates the shell from the content and the sidebar from the map — giving a crisper, more "printed document" feel.</p>
+      <p>The distinctive new element is the <strong>hexagonal accent dot</strong> inside each product node and in the legend chips (instead of a square dot). This is small but immediately visually different from the Synergies Map. The sidebar is redesigned to show <strong>partner skill badges</strong> (level/tier badges like Platinum, Gold) alongside partner names, making use of the extra space — the sidebar has less info than the Synergies Map so this fills it more purposefully.</p>
+      <ul class="delta-list">
+        <li>Fixed cream/off-white (#fafaf8) — no toggle, standardised, warm feel</li>
+        <li>Hex-shaped accent dots on nodes and legend (unique visual signature)</li>
+        <li>Bold 2px axis border with abbreviated group labels — cleaner read</li>
+        <li>Sidebar redesigned: partner name + skill level badge (makes use of simpler data)</li>
+        <li>Thick bottom border on sub-bar instead of a subtle line (structural weight)</li>
+      </ul>
+    </div>
+  </div>
+
+  
+  <h2>At-a-Glance Comparison</h2>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th><span class="label-opt opt-1">A</span> Warm Stone</th>
+        <th><span class="label-opt opt-2">B</span> Deep Slate</th>
+        <th><span class="label-opt opt-3">C</span> Clean Cream</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Background</strong></td>
+        <td>Warm grey #f2f2f0</td>
+        <td>Cool dark #18181b</td>
+        <td>Off-white #fafaf8</td>
+      </tr>
+      <tr>
+        <td><strong>Theme toggle</strong></td>
+        <td>Removed</td>
+        <td>Removed</td>
+        <td>Removed</td>
+      </tr>
+      <tr>
+        <td><strong>Lane orientation</strong></td>
+        <td>Vertical columns</td>
+        <td>Horizontal rows (same as now)</td>
+        <td>Horizontal rows (same as now)</td>
+      </tr>
+      <tr>
+        <td><strong>Node shape</strong></td>
+        <td>Rectangle, top-border colour</td>
+        <td>Pill (full border-radius)</td>
+        <td>Rounded rect, hex dot inside</td>
+      </tr>
+      <tr>
+        <td><strong>Group label</strong></td>
+        <td>Top of column</td>
+        <td>Left axis, rotated vertical text</td>
+        <td>Left axis, abbreviated</td>
+      </tr>
+      <tr>
+        <td><strong>Sidebar treatment</strong></td>
+        <td>Same as now (partner list)</td>
+        <td>Same but rounded chips</td>
+        <td>Partner name + skill level badges</td>
+      </tr>
+      <tr>
+        <td><strong>Effort to implement</strong></td>
+        <td>Medium (layout rotation)</td>
+        <td>Low–Medium (shape + colour)</td>
+        <td>Medium (hex dot + badge system)</td>
+      </tr>
+      <tr>
+        <td><strong>Distinctiveness from Synergies Map</strong></td>
+        <td>High (structural change)</td>
+        <td>High (colour + shape)</td>
+        <td>Medium–High (subtle + useful)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

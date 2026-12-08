@@ -25,37 +25,42 @@
   @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('./fonts/IBMPlexMono-500-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
   @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('./fonts/IBMPlexMono-600-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
   /* ─────────────────────────────────────────────
-     Carbon Design System tokens
+     Warm Stone — fixed single theme, no toggle.
+     Derived from Carbon Design System tokens but
+     using a warm neutral base (#f2f2f0) instead
+     of pure white or IBM black so the Partner
+     Skills Matrix is immediately distinguishable
+     from the Synergies Map.
      ───────────────────────────────────────────── */
   :root {
-    /* White theme */
-    --cds-background: #ffffff;
-    --cds-background-hover: #e8e8e8;
-    --cds-background-active: #c6c6c6;
-    --cds-background-selected: #e0e0e0;
-    --cds-layer-01: #f4f4f4;
-    --cds-layer-02: #ffffff;
-    --cds-layer-accent-01: #e0e0e0;
-    --cds-layer-hover-01: #e8e8e8;
-    --cds-field-01: #f4f4f4;
-    --cds-border-subtle-01: #e0e0e0;
-    --cds-border-subtle-02: #c6c6c6;
-    --cds-border-strong-01: #8d8d8d;
-    --cds-text-primary: #161616;
-    --cds-text-secondary: #525252;
-    --cds-text-placeholder: #a8a8a8;
-    --cds-text-helper: #6f6f6f;
+    /* Warm stone fixed palette */
+    --cds-background: #f2f2f0;        /* warm stone — page bg */
+    --cds-background-hover: #e2e2de;  /* slightly darker on hover */
+    --cds-background-active: #c8c8c2; /* pressed */
+    --cds-background-selected: #d8d8d2;
+    --cds-layer-01: #e8e8e4;          /* zebra / sidebar / sub-bar */
+    --cds-layer-02: #f2f2f0;
+    --cds-layer-accent-01: #d0d0ca;
+    --cds-layer-hover-01: #dcdcd8;
+    --cds-field-01: #e8e8e4;
+    --cds-border-subtle-01: #d4d4ce;  /* lane dividers, sidebar rule */
+    --cds-border-subtle-02: #bcbcb4;  /* node borders */
+    --cds-border-strong-01: #7a7a72;  /* search bottom border */
+    --cds-text-primary: #1c1c18;      /* near-black, slightly warm */
+    --cds-text-secondary: #4e4e48;
+    --cds-text-placeholder: #9a9a92;
+    --cds-text-helper: #6a6a62;
     --cds-text-on-color: #ffffff;
-    --cds-icon-primary: #161616;
-    --cds-icon-secondary: #525252;
+    --cds-icon-primary: #1c1c18;
+    --cds-icon-secondary: #4e4e48;
     --cds-button-primary: #0f62fe;
     --cds-button-primary-hover: #0050e6;
     --cds-button-primary-active: #002d9c;
     --cds-focus: #0f62fe;
     --cds-interactive: #0f62fe;
-    --cds-link-primary: #0f62fe;
+    --cds-link-primary: #0043ce;
 
-    /* Play colors — Carbon palette, 60-level on light */
+    /* Play colours — Carbon palette 60-level, unchanged */
     --play-1: #0043ce; /* Blue 70   — Automation */
     --play-2: #198038; /* Green 60  — Data & AI */
     --play-3: #8a3ffc; /* Purple 60 — Observability */
@@ -63,46 +68,8 @@
     --play-5: #007d79; /* Teal 60   — Infrastructure */
     --play-6: #d12771; /* Magenta 60 — Storage */
 
-
     --font-sans: 'IBM Plex Sans', 'Helvetica Neue', system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
-  }
-
-  [data-theme="dark"] {
-    /* Gray 100 theme */
-    --cds-background: #161616;
-    --cds-background-hover: #353535;
-    --cds-background-active: #525252;
-    --cds-background-selected: #353535;
-    --cds-layer-01: #262626;
-    --cds-layer-02: #393939;
-    --cds-layer-accent-01: #525252;
-    --cds-layer-hover-01: #333333;
-    --cds-field-01: #262626;
-    --cds-border-subtle-01: #393939;
-    --cds-border-subtle-02: #525252;
-    --cds-border-strong-01: #6f6f6f;
-    --cds-text-primary: #f4f4f4;
-    --cds-text-secondary: #c6c6c6;
-    --cds-text-placeholder: #6f6f6f;
-    --cds-text-helper: #8d8d8d;
-    --cds-icon-primary: #f4f4f4;
-    --cds-icon-secondary: #c6c6c6;
-    --cds-button-primary: #0f62fe;
-    --cds-button-primary-hover: #0353e9;
-    --cds-button-primary-active: #002d9c;
-    --cds-focus: #ffffff;
-    --cds-interactive: #4589ff;
-    --cds-link-primary: #78a9ff;
-
-    /* Play colors — 40-level on dark */
-    --play-1: #4589ff;
-    --play-2: #6fdc8c;
-    --play-3: #be95ff;
-    --play-4: #fa4d56;
-    --play-5: #3ddbd9;
-    --play-6: #ff7eb6;
-
   }
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -192,44 +159,71 @@
     border: 0; padding: 0; margin: -1px;
   }
 
-  /* Theme toggle button in shell */
-  .cds-shell__theme-btn {
-    width: 48px;
-    height: 48px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: transparent;
-    border: none;
-    color: #c6c6c6;
-    cursor: pointer;
-    transition: background-color 0.11s, color 0.11s;
-    font-size: 18px;
-    line-height: 1;
-  }
-  .cds-shell__theme-btn:hover { background: #353535; color: #ffffff; }
-  .cds-shell__theme-btn:focus-visible { outline: 2px solid #ffffff; outline-offset: -2px; }
-  .cds-shell__theme-btn .icon-glyph {
-    display: inline-block;
-    line-height: 1;
-    transition: transform 0.2s ease;
-  }
-  [data-theme="dark"] .cds-shell__theme-btn .icon-glyph {
-    transform: rotate(180deg);
-  }
-
   .cds-shell__brand { min-width: 0; }
   .cds-shell__wordmark { white-space: nowrap; flex-shrink: 0; }
   .cds-shell__product { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+  /* bar2 is hidden — search is embedded in bar1 */
   .cds-shell__bar2 {
-    height: 48px;
-    background: var(--cds-background);
-    border-bottom: 1px solid var(--cds-border-subtle-01);
+    display: none !important;
+  }
+
+  /* ── Shell search (embedded in bar1) ── */
+  .shell-search-wrap {
     display: flex;
-    align-items: stretch;
-    padding: 0 16px;
-    gap: 16px;
+    align-items: center;
+    gap: 8px;
+    margin-left: 24px;        /* gap after the brand */
+    flex: 1;
+    min-width: 0;
+  }
+  .shell-search-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    width: 260px;
+    flex-shrink: 0;
+  }
+  .shell-search-input {
+    width: 100%;
+    height: 30px;
+    padding: 0 32px 0 10px;
+    background: #2a2a2a;          /* dark field on black bar */
+    border: 1px solid #3c3c3c;
+    border-bottom: 1px solid #666;
+    color: #f4f4f4;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.11s, background-color 0.11s;
+  }
+  .shell-search-input:hover  { background: #333; }
+  .shell-search-input:focus  { border-color: #4589ff; border-bottom-color: #4589ff; }
+  .shell-search-input::placeholder { color: #6f6f6f; }
+
+  .shell-search-clear {
+    position: absolute;
+    right: 4px;
+    width: 22px; height: 22px;
+    background: transparent;
+    border: none;
+    color: #8d8d8d;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .shell-search-clear:hover { color: #f4f4f4; }
+  .shell-search-clear.is-visible { display: flex; }
+
+  .shell-search-results {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #8d8d8d;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   /* Search box */
@@ -356,28 +350,53 @@
   }
 
 
-  /* Lane strips & labels */
+  /* ─── Column lane strips & labels (vertical orientation) ─── */
   .lane-strip {
     position: absolute;
-    left: 0; right: 0;
+    top: 0; bottom: 0;
     pointer-events: none;
     background: var(--cds-layer-01);
   }
   .lane-divider {
     position: absolute;
-    left: 0; right: 0;
-    height: 1px;
+    top: 0; bottom: 0;
+    width: 1px;
     background: var(--cds-border-subtle-01);
     pointer-events: none;
   }
-  /* ─── Product nodes (Carbon tag style) ─── */
+  /* Column label bar across the top of each column */
+  .lane-col-label {
+    position: absolute;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    height: 28px;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .lane-col-label-text {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--node-label-color, var(--cds-text-secondary));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  /* ─── Product nodes — Warm Stone style ─── */
+  /* Base: rectangle, 1px border all round, 3px top accent stripe */
   .pnode {
     position: absolute;
     transform: translate(-50%, -50%);
-    padding: 4px 8px 4px 8px;
-    background: var(--cds-background);
+    padding: 6px 10px 4px;           /* extra top padding to clear the top accent */
+    background: #faf9f7;             /* warm white card face */
     border: 1px solid var(--cds-border-subtle-02);
-    border-left: 3px solid var(--node-color, var(--cds-border-strong-01));
+    border-top: 3px solid var(--node-color, var(--cds-border-strong-01));
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 500;
@@ -393,6 +412,7 @@
   .pnode:hover {
     background: var(--cds-background-hover);
     z-index: 30;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10);
   }
   .pnode:focus-visible {
     outline: 2px solid var(--cds-focus);
@@ -405,46 +425,34 @@
     background: var(--cds-background-hover);
     z-index: 20;
   }
+  /* Selected: charcoal bg, white text, top accent keeps its play colour */
   .pnode.selected {
-    background: #161616;
-    color: #ffffff;
-    border-color: #161616;
-    border-left-color: var(--node-color);
+    background: #2a2a26;
+    color: #f4f4f0;
+    border-color: #2a2a26;
+    border-top-color: var(--node-color);
     z-index: 40;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.16);
-  }
-  [data-theme="dark"] .pnode.selected {
-    background: #f4f4f4;
-    color: #161616;
-    border-color: #f4f4f4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.20);
   }
 
-  /* Style variants applied via [data-node-style] on #app */
+  /* Style variants — chip and dot also use top-border in this theme */
   #app[data-node-style="chip"] .pnode {
+    border-top: 3px solid var(--node-color, var(--cds-border-strong-01));
     border-left: 1px solid var(--cds-border-subtle-02);
     padding-left: 10px;
     position: relative;
   }
-  #app[data-node-style="chip"] .pnode::before {
-    content: '';
-    position: absolute;
-    left: -1px;
-    top: -1px;
-    bottom: -1px;
-    width: 4px;
-    background: var(--node-color, var(--cds-border-strong-01));
-  }
-  #app[data-node-style="chip"] .pnode { padding-left: 14px; }
 
   #app[data-node-style="dot"] .pnode {
+    border-top: 3px solid var(--node-color, var(--cds-border-strong-01));
     border-left: 1px solid var(--cds-border-subtle-02);
-    padding-left: 26px;
+    padding-left: 24px;
     position: relative;
   }
   #app[data-node-style="dot"] .pnode::before {
     content: '';
     position: absolute;
-    left: 10px;
+    left: 8px;
     top: 50%;
     transform: translateY(-50%);
     width: 8px;
@@ -465,22 +473,22 @@
   #connection-svg .conn-path {
     fill: none;
     stroke: var(--cds-interactive);
-    stroke-width: 1.5;
+    stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    opacity: 0.72;
+    opacity: 0.85;
   }
   #connection-svg .conn-dot-start,
   #connection-svg .conn-dot-end {
     fill: var(--cds-interactive);
-    opacity: 0.72;
+    opacity: 0.85;
   }
 
   /* ─── Sidebar ─── */
   #sidebar {
     width: 320px;
     flex-shrink: 0;
-    border-left: 1px solid var(--cds-border-subtle-01);
+    border-left: 2px solid var(--cds-border-subtle-01);
     background: var(--cds-layer-01);
     display: flex;
     flex-direction: column;
@@ -494,7 +502,7 @@
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--cds-border-subtle-01);
-    background: var(--cds-layer-01);
+    background: var(--cds-layer-accent-01);
     flex-shrink: 0;
   }
   .sidebar-title {
@@ -585,9 +593,16 @@
     font-family: var(--font-sans);
     font-size: 20px;
     line-height: 1.25;
-    font-weight: 400;
+    font-weight: 600;
     color: var(--cds-text-primary);
-    margin-bottom: 6px;
+    margin-bottom: 2px;
+  }
+  /* A coloured top-rule under the product name matches the node top-border language */
+  .sb-product-rule {
+    height: 3px;
+    background: var(--sb-accent, var(--cds-border-strong-01));
+    margin-bottom: 8px;
+    width: 32px;
   }
   .sb-category {
     font-family: var(--font-sans);
@@ -647,26 +662,32 @@
     font-family: var(--font-sans);
     font-size: 13px;
     line-height: 1.2;
-    padding: 8px 12px;
-    background: var(--cds-layer-01);
+    padding: 10px 12px 8px;
+    background: #faf9f7;
     color: var(--cds-text-primary);
     border: 1px solid var(--cds-border-subtle-02);
-    border-left: 3px solid var(--accent);
+    border-top: 3px solid var(--accent);
     cursor: pointer;
     text-align: left;
-    transition: background-color 0.15s, border-color 0.15s;
+    transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
   }
-  .partner-chip:hover { background: var(--cds-background-hover); }
+  .partner-chip:hover {
+    background: var(--cds-background-hover);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
   .partner-chip:focus-visible { outline: 2px solid var(--cds-focus); outline-offset: 1px; }
   .partner-chip.is-active {
-    background: var(--cds-background-selected);
-    border-color: var(--accent);
+    background: #2a2a26;
+    color: #f4f4f0;
+    border-color: #2a2a26;
+    border-top-color: var(--accent);
   }
   .partner-card {
     margin-top: 18px;
     padding: 14px 16px;
-    background: var(--cds-layer-01);
-    border-left: 3px solid var(--accent);
+    background: var(--cds-background);
+    border-top: 3px solid var(--accent);
+    border-left: none;
   }
   .partner-card[hidden] { display: none; }
   .partner-card__name {
@@ -793,12 +814,8 @@
   .tweak-seg button:last-child { border-right: none; }
   .tweak-seg button:hover { background: var(--cds-background-hover); }
   .tweak-seg button.is-active {
-    background: #161616;
-    color: #ffffff;
-  }
-  [data-theme="dark"] .tweak-seg button.is-active {
-    background: #f4f4f4;
-    color: #161616;
+    background: #2a2a26;
+    color: #f4f4f0;
   }
   /* ═══════════════════════════════════════════════════════
      MOBILE STYLES  (≤ 1024px wide or ≤ 600px tall)
@@ -1126,7 +1143,7 @@
 </style>
 </head>
 <body>
-<div id="app" data-theme="light" data-node-style="tag">
+<div id="app" data-node-style="tag">
 
   <!-- ── Carbon UI Shell ── -->
   <header class="cds-shell">
@@ -1134,36 +1151,36 @@
       <div class="cds-shell__brand">
         <span class="cds-shell__wordmark" data-i18n="brandName">Arrow ECS UK IBM Partner Skills Matrix</span>
       </div>
+      <!-- Search embedded in top bar, left of the year stamp -->
+      <div class="shell-search-wrap">
+        <div class="shell-search-container">
+          <input
+            type="text"
+            id="search-input"
+            class="shell-search-input"
+            placeholder="Search products or partners…"
+            aria-label="Search products or partners"
+            data-i18n-placeholder="searchPlaceholder"
+            data-i18n-aria="searchAria"
+          />
+          <button
+            type="button"
+            id="search-clear"
+            class="shell-search-clear"
+            aria-label="Clear search"
+            title="Clear search"
+            data-i18n-aria="clearSearch"
+            data-i18n-title="clearSearch"
+          >×</button>
+        </div>
+        <span id="search-results" class="shell-search-results"></span>
+      </div>
       <div class="cds-shell__meta">
         <span class="cds-shell__meta-text"><strong>2026</strong></span>
-        <button class="cds-shell__theme-btn" id="themeBtn" type="button" title="Toggle between light and dark theme" aria-label="Toggle theme" data-i18n-title="toggleThemeTitle" data-i18n-aria="toggleTheme">
-          <span id="themeText" class="visually-hidden" data-i18n="toggleTheme">Toggle theme</span>
-          <span class="icon-glyph" aria-hidden="true">◐</span>
-        </button>
       </div>
     </div>
-    <div class="cds-shell__bar2">
-      <div class="search-container">
-        <input
-          type="text"
-          id="search-input"
-          class="search-input"
-          placeholder="Search products or partners..."
-          aria-label="Search products or partners"
-          data-i18n-placeholder="searchPlaceholder"
-          data-i18n-aria="searchAria"
-        />
-        <button
-          type="button"
-          id="search-clear"
-          class="search-clear"
-          aria-label="Clear search"
-          title="Clear search"
-          data-i18n-aria="clearSearch"
-          data-i18n-title="clearSearch"
-        >×</button>
-      </div>
-      <span id="search-results" class="search-results-count"></span>
+    <!-- bar2 kept in DOM for mobile compatibility but hidden on desktop -->
+    <div class="cds-shell__bar2" aria-hidden="true">
       <nav id="play-legend" aria-label="Product group filter" data-i18n-aria="playFilter"></nav>
     </div>
   </header>
@@ -1253,13 +1270,6 @@
     </div>
     <div class="tweaks-body">
       <div class="tweak-row">
-        <span class="tweak-label">Theme</span>
-        <div class="tweak-seg" data-tweak="theme">
-          <button data-value="light">Light</button>
-          <button data-value="dark">Dark</button>
-        </div>
-      </div>
-      <div class="tweak-row">
         <span class="tweak-label">Node style</span>
         <div class="tweak-seg" data-tweak="nodeStyle">
           <button data-value="tag">Tag</button>
@@ -1285,7 +1295,6 @@
    Tweaks (defaults persisted via host)
    ════════════════════════════════════════════════════════ */
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
-  "theme": "dark",
   "nodeStyle": "tag",
   "laneFill": "zebra"
 }/*EDITMODE-END*/;
@@ -1989,91 +1998,113 @@ PRODUCTS.forEach(p => {
 });
 
 /* ════════════════════════════════════════════════════════
-   Layout: one lane per product group, products spaced evenly
+   Layout: one column per product group (vertical orientation).
+   Groups run left-to-right; products are stacked top-to-bottom
+   within each column.  A label bar at the top of each column
+   names the group.  Zebra fill alternates column backgrounds.
    ════════════════════════════════════════════════════════ */
 function computeLayout() {
   const rect = mapArea.getBoundingClientRect();
   const W = rect.width;
   const H = rect.height;
   const { LEFT, RIGHT, TOP, BOTTOM } = CONFIG.LAYOUT;
-  const usableW = W - LEFT - RIGHT;
-  const usableH = H - TOP - BOTTOM;
-  const laneH = usableH / CATEGORIES.length;
 
-  mapArea.querySelectorAll('.lane-strip, .lane-label, .lane-divider').forEach(el => el.remove());
+  // Reserve space at the top for column group labels
+  const LABEL_H = 32;
+  const usableW = W - LEFT - RIGHT;
+  const usableH = H - TOP - BOTTOM - LABEL_H;
+  const colW = usableW / CATEGORIES.length;
+
+  // Clear old lane elements (strips, dividers, col labels)
+  mapArea.querySelectorAll('.lane-strip, .lane-divider, .lane-col-label').forEach(el => el.remove());
   const firstNode = mapArea.querySelector('.pnode');
 
   CATEGORIES.forEach((cat, catIdx) => {
-    const yTop = TOP + catIdx * laneH;
+    const xLeft = LEFT + catIdx * colW;
+    const play  = PLAYS[cat.playId];
+
+    // Zebra: alternate-column fill on odd columns
     if (tweakState.laneFill === 'zebra' && catIdx % 2 === 1) {
       const strip = document.createElement('div');
       strip.className = 'lane-strip';
-      strip.style.top = yTop + 'px';
-      strip.style.height = laneH + 'px';
+      strip.style.left   = xLeft + 'px';
+      strip.style.width  = colW + 'px';
       mapArea.insertBefore(strip, firstNode);
     }
+    // Vertical divider between columns (not before the first)
     if (catIdx > 0) {
       const div = document.createElement('div');
       div.className = 'lane-divider';
-      div.style.top = yTop + 'px';
+      div.style.left = xLeft + 'px';
       mapArea.insertBefore(div, firstNode);
     }
+    // Column label bar
+    const lbl = document.createElement('div');
+    lbl.className = 'lane-col-label';
+    lbl.style.left  = xLeft + 'px';
+    lbl.style.width = colW + 'px';
+    lbl.style.setProperty('--node-label-color', `var(${play.varName})`);
+    const txt = document.createElement('span');
+    txt.className = 'lane-col-label-text';
+    txt.textContent = cat.label;
+    lbl.appendChild(txt);
+    mapArea.insertBefore(lbl, firstNode);
   });
 
-  // Position products, lane by lane (as the Synergies Map does):
-  //   1. Measure at the CSS default size.
-  //   2. If the lane fits in one row with MIN_GAP between nodes, place it in one row.
-  //   3. Otherwise split it into two rows at 30% / 70% of the lane height, shrinking a
-  //      row's font (down to MIN_FONT) until it fits. Nodes never overlap or leave the map.
-  const MIN_GAP = 8;
+  // Position products column by column.
+  // Within each column products are distributed vertically.
+  // If they all fit with MIN_GAP, place in one column.
+  // Otherwise split into two sub-columns at 30% / 70% of the column width.
+  const MIN_GAP = 10;
   const MIN_FONT = 9;
+
   const resetSize = (products) => products.forEach(p => {
     nodeEls[p.id].style.fontSize = '';
-    nodeEls[p.id].style.padding = '';
+    nodeEls[p.id].style.padding  = '';
   });
-  const measure = (products) => products.map(p => nodeEls[p.id].offsetWidth || 0);
-  const place = (products, widths, gap, y) => {
-    let x = LEFT + gap;
-    products.forEach((p, i) => {
-      const el = nodeEls[p.id];
-      el.style.left = (x + widths[i] / 2) + 'px';
-      el.style.top = y + 'px';
-      x += widths[i] + gap;
-    });
-  };
-  const placeRow = (products, y) => {
+  const measure = (products) => products.map(p => nodeEls[p.id].offsetHeight || 0);
+  // Place a single sub-column of products at horizontal position cx
+  const placeCol = (products, cx) => {
     if (!products.length) return;
     resetSize(products);
     let fs = 11;
-    let padH = 8;
-    let ws = measure(products);
-    let gap = (usableW - ws.reduce((s, w) => s + w, 0)) / (products.length + 1);
+    let hs = measure(products);
+    let gap = (usableH - hs.reduce((s, h) => s + h, 0)) / (products.length + 1);
     while (gap < MIN_GAP && fs > MIN_FONT) {
       fs -= 1;
-      padH = Math.max(4, padH - 1);
       products.forEach(p => {
         nodeEls[p.id].style.fontSize = fs + 'px';
-        nodeEls[p.id].style.padding = `4px ${padH}px`;
+        nodeEls[p.id].style.padding  = `4px 8px`;
       });
-      ws = measure(products);
-      gap = (usableW - ws.reduce((s, w) => s + w, 0)) / (products.length + 1);
+      hs  = measure(products);
+      gap = (usableH - hs.reduce((s, h) => s + h, 0)) / (products.length + 1);
     }
-    place(products, ws, Math.max(gap, 0), y);
+    let y = TOP + LABEL_H + gap;
+    products.forEach((p, i) => {
+      const el = nodeEls[p.id];
+      el.style.left = cx + 'px';
+      el.style.top  = (y + hs[i] / 2) + 'px';
+      y += hs[i] + Math.max(gap, 0);
+    });
   };
 
   CATEGORIES.forEach((cat, catIdx) => {
     const productsInCat = PRODUCTS.filter(p => p.cat === cat.id);
     if (!productsInCat.length) return;
-    const yTop = TOP + catIdx * laneH;
+    const xLeft = LEFT + catIdx * colW;
+    const cx    = xLeft + colW / 2;  // horizontal centre of column
+
     resetSize(productsInCat);
-    const widths = measure(productsInCat);
-    const gap = (usableW - widths.reduce((s, w) => s + w, 0)) / (productsInCat.length + 1);
+    let hs  = measure(productsInCat);
+    let gap = (usableH - hs.reduce((s, h) => s + h, 0)) / (productsInCat.length + 1);
+
     if (gap >= MIN_GAP) {
-      place(productsInCat, widths, gap, yTop + laneH / 2);
+      placeCol(productsInCat, cx);
     } else {
+      // Two sub-columns side-by-side within the column at 30% / 70% x
       const half = Math.ceil(productsInCat.length / 2);
-      placeRow(productsInCat.slice(0, half), yTop + laneH * 0.30);
-      placeRow(productsInCat.slice(half), yTop + laneH * 0.70);
+      placeCol(productsInCat.slice(0, half), xLeft + colW * 0.30);
+      placeCol(productsInCat.slice(half),    xLeft + colW * 0.70);
     }
   });
 }
@@ -2085,16 +2116,22 @@ function computeLayout() {
 const connSvg = document.getElementById('connection-svg');
 
 /**
- * Returns an array of {x, y} waypoints for a path that leaves
- * nodeEl's right edge, routes clear of all other node boxes,
- * and arrives at the left edge of the sidebar.
+ * Returns an array of {x, y} waypoints for a path that connects
+ * a product node to the sidebar panel without passing through any
+ * other node boxes.
  *
- * Strategy:
- *   1. Exit the node horizontally to the right.
- *   2. Travel along a vertical corridor to a horizontal "highway"
- *      level chosen to avoid as many node rows as possible.
- *   3. Travel horizontally along that highway to the sidebar's left edge.
- *   4. Arrive at the vertical mid-point of the sidebar panel.
+ * Layout is now VERTICAL COLUMNS so nodes from different columns
+ * are spread left-to-right.  The routing uses a fixed overhead
+ * runway above all column-label text, guaranteed to be clear:
+ *
+ *   1. Exit from the top-centre of the node upward.
+ *   2. Rise to a fixed "overhead runway" Y just above the label row.
+ *   3. Travel right along the overhead runway to the right edge of the map.
+ *   4. Drop vertically to the sidebar's vertical midpoint.
+ *   5. Arrive at the sidebar's left edge.
+ *
+ * Exception: nodes in the last column (Storage Solutions) are adjacent
+ * to the sidebar — they exit right and connect directly.
  *
  * All coordinates are in the map-area's local coordinate system.
  */
@@ -2114,84 +2151,54 @@ function computeConnectionPath(nodeEl) {
     cy:     (r.top   + r.bottom) / 2 - mapRect.top,
   });
 
-  const nd = toLocal(nodeRect);    // the clicked node
-  const sb = toLocal(sbRect);      // the sidebar
+  const nd = toLocal(nodeRect);
+  const sb = toLocal(sbRect);
 
-  // All OTHER nodes' bounding boxes in local coords
-  const allBoxes = Object.entries(nodeEls)
-    .filter(([pid]) => pid !== nodeEl.dataset.id)
-    .map(([, el]) => toLocal(el.getBoundingClientRect()));
-
-  const PAD  = 10;   // clearance margin around node boxes (px)
-  const mapH = mapRect.height;
-
-  // End point: left edge of sidebar, vertically centred in sidebar
+  // End point: left edge of sidebar, vertically centred in its inner content area
   const end = { x: sb.left - 1, y: sb.cy };
 
-  // ── Find a clear horizontal highway ──────────────────────────────────────
-  // Scan every 4px for a Y level that is clear of ALL other node boxes.
-  const candidateYs = [];
-  for (let y = PAD; y < mapH - PAD; y += 4) {
-    if (allBoxes.every(b => y < (b.top - PAD) || y > (b.bottom + PAD))) {
-      candidateYs.push(y);
+  // The overhead runway sits at the very top of the map area, above the
+  // column-label text (which is centred in a 28px bar).  Y=5 is above the
+  // text baseline — the line passes through empty space at the top edge.
+  const RUNWAY_Y = 5;
+
+  // Determine whether this node is in the last column (Storage Solutions —
+  // the rightmost column, closest to the sidebar).  Use the product's category
+  // rather than a pixel-distance heuristic so it works at any window size.
+  const lastCatId = CATEGORIES[CATEGORIES.length - 1].id;
+  const productCat = productMap[nodeEl.dataset.id]?.cat;
+  const isLastCol = productCat === lastCatId;
+
+  if (isLastCol) {
+    // Direct right: exit right edge, go straight to sidebar mid
+    const startX = nd.right + 2;
+    const startY = nd.cy;
+    if (Math.abs(startY - end.y) < 6) {
+      return [ { x: startX, y: startY }, end ];
     }
-  }
-
-  // Pick the clear highway Y.
-  // Prefer above the node when it sits in the lower half of the map
-  // (so bottom-row products exit upward, not downward off-screen).
-  let highwayY = nd.cy;
-  if (candidateYs.length) {
-    const preferAbove = nd.cy > mapH / 2;
-    if (preferAbove) {
-      // Favour Ys above the node; fall back to closest overall
-      const above = candidateYs.filter(y => y < nd.cy);
-      const pool  = above.length ? above : candidateYs;
-      pool.sort((a, b) => Math.abs(a - nd.cy) - Math.abs(b - nd.cy));
-      highwayY = pool[0];
-    } else {
-      candidateYs.sort((a, b) => Math.abs(a - nd.cy) - Math.abs(b - nd.cy));
-      highwayY = candidateYs[0];
-    }
-  }
-
-  // ── Build the path ────────────────────────────────────────────────────────
-  // Strategy: exit the node VERTICALLY (top or bottom) first so the line
-  // never crosses any sibling nodes in the same row, then travel horizontally
-  // along the clear highway to the sidebar.
-  //
-  //   start  = top or bottom edge of the node, horizontally centred
-  //   stub   = a few px outside the node edge (vertical stub)
-  //   turn   = same X as stub, at highwayY
-  //   run    = horizontal travel to just before the sidebar
-  //   drop   = vertical drop/rise to sidebar mid
-  //   end    = sidebar left edge
-
-  const goUp = highwayY < nd.cy; // direction of exit
-  const startY = goUp ? nd.top - 2 : nd.bottom + 2;
-  const stubY  = goUp ? highwayY + PAD : highwayY - PAD; // small stub in the right direction
-
-  // Horizontal position: use the node's right edge so the stub exits cleanly
-  // to the right of the label, then arcs up/down to the highway
-  const startX = nd.right - (nd.right - nd.left) * 0.5; // node centre X
-
-  const start = { x: startX, y: startY };
-
-  // If highway is basically on the node's row, go straight right
-  if (Math.abs(highwayY - nd.cy) < 6) {
     return [
-      { x: nd.right + 2, y: nd.cy },
+      { x: startX,     y: startY },
+      { x: end.x - 8,  y: startY },
+      { x: end.x - 8,  y: end.y  },
       end,
     ];
   }
 
-  return [
-    start,
-    { x: startX,      y: highwayY   },  // go straight up/down to highway
-    { x: end.x - 16,  y: highwayY   },  // travel along highway to near sidebar
-    { x: end.x - 16,  y: end.y      },  // drop/rise to sidebar mid-point
-    end,
-  ];
+  // General case: exit top → rise to runway → travel right → drop into sidebar
+  //
+  //   A  = top-centre of node
+  //   B  = same X, at RUNWAY_Y  (above column labels)
+  //   C  = right edge of map (just before sidebar), same Y as runway
+  //   D  = same X as C, at sidebar mid-point Y
+  //   E  = sidebar left edge (end)
+
+  const A = { x: nd.cx,         y: nd.top - 2    };
+  const B = { x: nd.cx,         y: RUNWAY_Y      };
+  const C = { x: end.x - 16,    y: RUNWAY_Y      };
+  const D = { x: end.x - 16,    y: end.y         };
+  const E = end;
+
+  return [ A, B, C, D, E ];
 }
 
 function pointsToSmoothPath(pts) {
@@ -2367,9 +2374,11 @@ function productDetailBody(product) {
 }
 
 function renderSidebar(product) {
+  const accentVar = PLAYS[product.plays[0]].varName;
   document.getElementById('sidebar-inner').innerHTML = `
     <span class="sb-tag">${esc(t('product'))}</span>
     <div class="sb-product-name">${esc(product.label)}</div>
+    <div class="sb-product-rule" style="--sb-accent:var(${esc(accentVar)})"></div>
     <div class="sb-category">${esc(categoryLabel(product.cat))}</div>
     ${productDetailBody(product)}`;
 }
@@ -2399,7 +2408,6 @@ const tweaksPanel = document.getElementById('tweaks-panel');
 const appRoot = document.getElementById('app');
 
 function applyTweaks() {
-  appRoot.dataset.theme = tweakState.theme;
   appRoot.dataset.nodeStyle = tweakState.nodeStyle;
   document.querySelectorAll('.tweak-seg').forEach(seg => {
     const key = seg.dataset.tweak;
@@ -2441,15 +2449,6 @@ document.getElementById('tweaks-close').addEventListener('click', () => {
 });
 
 try { window.parent.postMessage({ type: '__edit_mode_available' }, window.location.origin); } catch (e) {}
-
-document.getElementById('themeBtn').addEventListener('click', () => {
-  const next = tweakState.theme === 'dark' ? 'light' : 'dark';
-  tweakState = { ...tweakState, theme: next };
-  applyTweaks();
-  try {
-    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { theme: next } }, window.location.origin);
-  } catch (e) {}
-});
 
 /* ════════════════════════════════════════════════════════
    Init & resize
