@@ -2189,23 +2189,41 @@ function computeConnectionPath(nodeEl) {
     return [ A, B, C, E ];
   }
 
-  // General case — exit right edge of node horizontally, travel to the
-  // right-margin corridor, then connect to the sidebar.
+  // General case — exit the node's column immediately, then rise to the
+  // overhead runway and travel horizontally to the sidebar.
   //
-  // We use the OVERHEAD RUNWAY approach:
-  //   exit right → go to right margin at same Y → rise to runway Y
-  //   → travel across to sidebar → drop to sidebar mid.
+  // Shape:
+  //   A  = right edge of node
+  //   B  = right edge of this category's column + small gap (same Y as A)
+  //   C  = same X as B, at RUNWAY_Y (rises to clear zone above all nodes)
+  //   D  = right-margin corridor, at RUNWAY_Y
+  //   E  = right-margin corridor, at sidebar mid Y
+  //   F  = sidebar left edge
   //
-  // This keeps the long vertical leg entirely in the clear right margin,
-  // well away from every node column.
+  // The A→B segment is short (exits only to the column boundary).
+  // The long horizontal run happens at the top (C→D), well clear of nodes.
 
-  const A = { x: nd.right + 2, y: nd.cy     };   // exit node right
-  const B = { x: MARGIN_X,     y: nd.cy     };   // reach right margin
-  const C = { x: MARGIN_X,     y: RUNWAY_Y  };   // rise to runway (top of map)
-  const D = { x: end.x - 8,   y: RUNWAY_Y  };   // across to sidebar corridor
-  const E = { x: end.x - 8,   y: end.y     };   // drop to sidebar mid
+  // Compute the right edge of the node's category column
+  const catIdx    = CATEGORIES.findIndex(c => c.id === productCat);
+  const mapRect2  = mapArea.getBoundingClientRect();
+  const usableW   = mapRect2.width - CONFIG.LAYOUT.LEFT - CONFIG.LAYOUT.RIGHT;
+  const colW      = usableW / CATEGORIES.length;
+  const colRight  = CONFIG.LAYOUT.LEFT + (catIdx + 1) * colW;
+  // Convert column right edge to map-local coords (already in map-local space)
+  // Clamp so the column-right turn point never overshoots the right-margin corridor
+  const colRightLocal = Math.min(colRight + 8, MARGIN_X - 4);
+
+  const A = { x: nd.right + 2,   y: nd.cy    };   // exit node right
+  const B = { x: colRightLocal,  y: nd.cy    };   // reach column right edge
+  const C = { x: colRightLocal,  y: RUNWAY_Y };   // rise to overhead runway
+  const D = { x: MARGIN_X,       y: RUNWAY_Y };   // travel along runway to right margin
+  const E = { x: end.x - 8,     y: end.y    };   // drop to sidebar mid
   const F = end;
 
+  // If B and A are essentially the same x (node already at column edge), skip B
+  if (Math.abs(B.x - A.x) < 4) return [ A, C, D, E, F ];
+  // If C and D are essentially the same x (column edge is at right margin), skip D
+  if (Math.abs(D.x - C.x) < 4) return [ A, B, C, E, F ];
   return [ A, B, C, D, E, F ];
 }
 
