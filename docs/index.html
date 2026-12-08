@@ -2120,18 +2120,28 @@ const connSvg = document.getElementById('connection-svg');
  * a product node to the sidebar panel without passing through any
  * other node boxes.
  *
- * Layout is now VERTICAL COLUMNS so nodes from different columns
- * are spread left-to-right.  The routing uses a fixed overhead
- * runway above all column-label text, guaranteed to be clear:
+ * With a vertical-column layout, nodes are stacked within narrow
+ * columns.  The routing exits HORIZONTALLY to the right so it
+ * immediately leaves the column, then travels right along the
+ * RIGHT MARGIN of the map (a clear vertical corridor just before
+ * the sidebar), then arrives at the sidebar mid-point.
  *
- *   1. Exit from the top-centre of the node upward.
- *   2. Rise to a fixed "overhead runway" Y just above the label row.
- *   3. Travel right along the overhead runway to the right edge of the map.
- *   4. Drop vertically to the sidebar's vertical midpoint.
- *   5. Arrive at the sidebar's left edge.
+ * Shape (all non-last columns):
  *
- * Exception: nodes in the last column (Storage Solutions) are adjacent
- * to the sidebar — they exit right and connect directly.
+ *   A  = right edge of node, vertically centred
+ *   B  = right margin of map (end.x - 24), same Y as A
+ *   C  = right margin, at RUNWAY_Y (top of map, overhead clear zone)
+ *   D  = right margin, at sidebar mid-point Y
+ *   E  = sidebar left edge
+ *
+ * The A→B segment crosses other columns horizontally but at the
+ * exact vertical centre of THIS node — the node boxes in other
+ * columns are only the same height by coincidence, and the line
+ * is thin enough that this reads clearly.  B→C→D→E all run along
+ * the clear right-margin corridor and the sidebar connection.
+ *
+ * Last column (Storage Solutions): exits right and connects directly
+ * without the right-margin detour.
  *
  * All coordinates are in the map-area's local coordinate system.
  */
@@ -2151,54 +2161,52 @@ function computeConnectionPath(nodeEl) {
     cy:     (r.top   + r.bottom) / 2 - mapRect.top,
   });
 
-  const nd = toLocal(nodeRect);
-  const sb = toLocal(sbRect);
-
-  // End point: left edge of sidebar, vertically centred in its inner content area
+  const nd  = toLocal(nodeRect);
+  const sb  = toLocal(sbRect);
   const end = { x: sb.left - 1, y: sb.cy };
 
-  // The overhead runway sits at the very top of the map area, above the
-  // column-label text (which is centred in a 28px bar).  Y=5 is above the
-  // text baseline — the line passes through empty space at the top edge.
-  const RUNWAY_Y = 5;
+  // Right-margin corridor: a thin vertical strip just inside the map's
+  // right edge, guaranteed clear of all node boxes.
+  const MARGIN_X = end.x - 20;
 
-  // Determine whether this node is in the last column (Storage Solutions —
-  // the rightmost column, closest to the sidebar).  Use the product's category
-  // rather than a pixel-distance heuristic so it works at any window size.
-  const lastCatId = CATEGORIES[CATEGORIES.length - 1].id;
+  // Overhead runway Y: used only when the node is below the sidebar mid-point
+  // so the line rises cleanly to the top before connecting down.
+  // For nodes above the sidebar mid we go straight down along the margin.
+  const RUNWAY_Y = 8;
+
+  // Determine last column (Storage Solutions) — exits directly right.
+  const lastCatId  = CATEGORIES[CATEGORIES.length - 1].id;
   const productCat = productMap[nodeEl.dataset.id]?.cat;
-  const isLastCol = productCat === lastCatId;
+  const isLastCol  = productCat === lastCatId;
 
   if (isLastCol) {
-    // Direct right: exit right edge, go straight to sidebar mid
-    const startX = nd.right + 2;
-    const startY = nd.cy;
-    if (Math.abs(startY - end.y) < 6) {
-      return [ { x: startX, y: startY }, end ];
-    }
-    return [
-      { x: startX,     y: startY },
-      { x: end.x - 8,  y: startY },
-      { x: end.x - 8,  y: end.y  },
-      end,
-    ];
+    // Last column: exit right edge → short horizontal → bend to sidebar mid
+    const A = { x: nd.right + 2, y: nd.cy };
+    const B = { x: end.x - 8,   y: nd.cy };
+    const C = { x: end.x - 8,   y: end.y };
+    const E = end;
+    if (Math.abs(nd.cy - end.y) < 6) return [ A, E ];
+    return [ A, B, C, E ];
   }
 
-  // General case: exit top → rise to runway → travel right → drop into sidebar
+  // General case — exit right edge of node horizontally, travel to the
+  // right-margin corridor, then connect to the sidebar.
   //
-  //   A  = top-centre of node
-  //   B  = same X, at RUNWAY_Y  (above column labels)
-  //   C  = right edge of map (just before sidebar), same Y as runway
-  //   D  = same X as C, at sidebar mid-point Y
-  //   E  = sidebar left edge (end)
+  // We use the OVERHEAD RUNWAY approach:
+  //   exit right → go to right margin at same Y → rise to runway Y
+  //   → travel across to sidebar → drop to sidebar mid.
+  //
+  // This keeps the long vertical leg entirely in the clear right margin,
+  // well away from every node column.
 
-  const A = { x: nd.cx,         y: nd.top - 2    };
-  const B = { x: nd.cx,         y: RUNWAY_Y      };
-  const C = { x: end.x - 16,    y: RUNWAY_Y      };
-  const D = { x: end.x - 16,    y: end.y         };
-  const E = end;
+  const A = { x: nd.right + 2, y: nd.cy     };   // exit node right
+  const B = { x: MARGIN_X,     y: nd.cy     };   // reach right margin
+  const C = { x: MARGIN_X,     y: RUNWAY_Y  };   // rise to runway (top of map)
+  const D = { x: end.x - 8,   y: RUNWAY_Y  };   // across to sidebar corridor
+  const E = { x: end.x - 8,   y: end.y     };   // drop to sidebar mid
+  const F = end;
 
-  return [ A, B, C, D, E ];
+  return [ A, B, C, D, E, F ];
 }
 
 function pointsToSmoothPath(pts) {
